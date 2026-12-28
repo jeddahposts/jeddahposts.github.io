@@ -1,0 +1,866 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>ستاند تقييم قوقل NFC/QR — عينة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Marcellus&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#171410;
+    --ink-2:#221d16;
+    --gold:#c9a45c;
+    --gold-2:#e6c98a;
+    --cream:#f6f0e3;
+    --cream-2:#efe5d2;
+    --paper:#fffdf8;
+    --muted-dark:#a89c86;
+    --muted-light:#6f6450;
+    --line-dark:rgba(201,164,92,.28);
+    --line-light:rgba(23,20,16,.12);
+    --radius:22px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;
+    background:var(--ink);
+    color:var(--cream);
+    line-height:1.75;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    -webkit-font-smoothing:antialiased;
+  }
+  button,input,textarea,select,summary{min-height:2.25rem;font-family:inherit}
+  button{cursor:pointer}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+  .latin{font-family:"Marcellus",serif;letter-spacing:.22em}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(900px 520px at 85% -10%,rgba(201,164,92,.22),transparent 60%),
+      radial-gradient(700px 500px at 0% 110%,rgba(201,164,92,.12),transparent 60%),
+      linear-gradient(180deg,#14110d 0%,var(--ink) 70%);
+    padding:3.2rem 0 4.5rem;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:auto 0 0 0;height:1px;
+    background:linear-gradient(90deg,transparent,var(--line-dark),transparent);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
+  .badge{
+    display:inline-flex;align-items:center;gap:.5rem;
+    border:1px solid var(--line-dark);border-radius:999px;
+    padding:.3rem 1rem;font-size:.85rem;color:var(--gold-2);
+    background:rgba(201,164,92,.08);
+  }
+  .badge .dot{width:7px;height:7px;border-radius:50%;background:var(--gold)}
+  h1{
+    font-size:clamp(2rem,5.2vw,3.4rem);line-height:1.35;font-weight:700;
+    margin:1.1rem 0 .8rem;
+  }
+  h1 .gold{color:var(--gold-2)}
+  .hero p.lead{color:#d8cdb4;font-size:1.12rem;margin:0 0 1.6rem;max-width:34rem}
+  .chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:2rem}
+  .chip{
+    display:inline-flex;align-items:center;gap:.45rem;
+    background:rgba(246,240,227,.06);border:1px solid rgba(246,240,227,.14);
+    border-radius:999px;padding:.35rem .95rem;font-size:.92rem;color:#e9dfc9;
+  }
+  .chip svg{width:16px;height:16px;flex:none}
+  .cta-row{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.55rem;
+    border-radius:999px;padding:.8rem 1.9rem;font-size:1.02rem;font-weight:600;
+    text-decoration:none;border:1px solid transparent;min-height:3.2rem;
+    transition:transform .15s ease,background .15s ease,border-color .15s ease;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn-gold{background:linear-gradient(135deg,var(--gold-2),var(--gold));color:#241b0c}
+  .btn-gold:hover{background:linear-gradient(135deg,#f0d69c,#d4ae68)}
+  .btn-ghost{background:transparent;border-color:var(--line-dark);color:var(--cream)}
+  .btn-ghost:hover{border-color:var(--gold)}
+  .hero-price{margin-top:1.4rem;color:var(--muted-dark);font-size:.98rem}
+  .hero-price b{color:var(--gold-2);font-size:1.15rem}
+
+  /* Stand mockup */
+  .stage{position:relative;display:flex;justify-content:center;padding:1rem 0 2.2rem}
+  .stage::before{
+    content:"";position:absolute;bottom:.4rem;left:50%;transform:translateX(-50%);
+    width:min(420px,90%);height:54px;border-radius:50%;
+    background:radial-gradient(closest-side,rgba(0,0,0,.65),transparent);
+  }
+  .stand-card{
+    position:relative;width:min(330px,86vw);aspect-ratio:5/7.1;
+    background:linear-gradient(165deg,#fffefb,#f3ecdc);
+    color:var(--ink);border-radius:20px;
+    box-shadow:0 34px 60px rgba(0,0,0,.55),inset 0 0 0 1px rgba(201,164,92,.45);
+    padding:1.5rem 1.4rem 1.3rem;text-align:center;
+    transform:perspective(900px) rotateY(-7deg) rotateX(2deg);
+  }
+  .stand-card::after{
+    content:"";position:absolute;left:8%;right:8%;bottom:-16px;height:16px;
+    background:linear-gradient(180deg,#3a3226,#241e15);
+    border-radius:0 0 14px 14px;
+  }
+  .stand-logo{
+    width:58px;height:58px;margin:0 auto .55rem;border-radius:50%;
+    border:1.5px solid var(--gold);display:grid;place-items:center;
+    font-size:1.5rem;color:#8a6d33;background:#fbf6ea;
+  }
+  .stand-shop{font-weight:700;font-size:1.35rem;line-height:1.4}
+  .stand-shop-en{font-size:.68rem;color:var(--muted-light);margin-bottom:.9rem}
+  .stand-stars{color:#e8a90c;font-size:1.45rem;letter-spacing:.35rem;line-height:1;margin-bottom:.55rem}
+  .stand-ask{font-size:1.28rem;font-weight:700;line-height:1.55;margin-bottom:1rem}
+  .stand-qr{
+    width:148px;height:148px;margin:0 auto .8rem;background:#fff;
+    border:1px solid var(--line-light);border-radius:14px;padding:8px;
+  }
+  .stand-qr img{width:100%;height:100%}
+  .stand-how{
+    display:flex;justify-content:center;gap:1.1rem;font-size:.86rem;color:#4c4333;font-weight:500;
+  }
+  .stand-how span{display:inline-flex;align-items:center;gap:.35rem}
+  .stand-how svg{width:17px;height:17px}
+  .toast{
+    position:absolute;top:.2rem;inset-inline-start:0;z-index:3;
+    background:rgba(34,29,22,.92);border:1px solid var(--line-dark);
+    border-radius:16px;padding:.65rem 1rem;font-size:.9rem;color:#efe6d2;
+    box-shadow:0 16px 34px rgba(0,0,0,.45);
+    display:flex;align-items:center;gap:.6rem;max-width:230px;
+  }
+  .toast .tstars{color:#f2b01e;letter-spacing:.12rem;font-size:.95rem}
+  .toast small{display:block;color:var(--muted-dark);font-size:.78rem;line-height:1.5}
+  .nfc-ripple{
+    position:absolute;top:44%;inset-inline-end:2%;
+    width:64px;height:64px;border-radius:50%;
+    border:2px solid rgba(201,164,92,.0);
+    pointer-events:none;
+  }
+  .nfc-ripple.go{animation:ripple 1.1s ease-out}
+  @keyframes ripple{
+    0%{border-color:rgba(201,164,92,.9);transform:scale(.35);opacity:1}
+    100%{border-color:rgba(201,164,92,0);transform:scale(1.7);opacity:0}
+  }
+  .tap-btn{
+    position:absolute;bottom:-.4rem;inset-inline-end:6%;z-index:3;
+    background:var(--ink-2);color:var(--gold-2);
+    border:1px solid var(--line-dark);border-radius:999px;
+    padding:.55rem 1.3rem;font-size:.95rem;font-weight:600;min-height:2.9rem;
+    box-shadow:0 14px 30px rgba(0,0,0,.45);
+  }
+  .tap-btn:hover{border-color:var(--gold)}
+
+  /* ---------- Sections ---------- */
+  section{padding:4.2rem 0}
+  .sec-head{max-width:40rem;margin-bottom:2.6rem}
+  .sec-head.center{margin-inline:auto;text-align:center}
+  h2{font-size:clamp(1.6rem,3.6vw,2.3rem);font-weight:700;line-height:1.45;margin:0 0 .6rem}
+  .sec-head p{margin:0;font-size:1.05rem}
+  .on-cream{background:var(--cream);color:var(--ink)}
+  .on-cream .sec-head p{color:var(--muted-light)}
+  .on-dark .sec-head p{color:var(--muted-dark)}
+
+  /* Demo */
+  .demo-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:3.2rem;align-items:center}
+  .phone{
+    width:min(360px,92vw);margin-inline:auto;
+    background:#100e0b;border-radius:44px;padding:12px;
+    box-shadow:0 36px 70px rgba(23,20,16,.35),inset 0 0 0 2px #2c261d;
+  }
+  .phone-screen{
+    background:linear-gradient(180deg,#fffdf8,#f7f1e2);
+    border-radius:34px;padding:1.7rem 1.35rem 1.5rem;text-align:center;color:var(--ink);
+    min-height:560px;display:flex;flex-direction:column;
+  }
+  .phone-notch{width:96px;height:5px;border-radius:99px;background:#ddd2ba;margin:0 auto 1.2rem}
+  .p-logo{
+    width:64px;height:64px;margin:0 auto .5rem;border-radius:50%;
+    border:1.5px solid var(--gold);display:grid;place-items:center;
+    font-size:1.65rem;color:#8a6d33;background:#fbf6ea;
+  }
+  .p-shop{font-weight:700;font-size:1.4rem;line-height:1.4}
+  .p-shop-en{font-size:.66rem;color:var(--muted-light);margin-bottom:1.15rem}
+  .p-q{font-size:1.12rem;font-weight:600;margin-bottom:.35rem}
+  .p-sub{color:var(--muted-light);font-size:.92rem;margin-bottom:1rem}
+  .stars{display:flex;justify-content:center;gap:.35rem;direction:ltr;margin-bottom:.45rem}
+  .star-btn{
+    background:none;border:none;padding:.3rem;min-width:48px;min-height:48px;
+    font-size:2.5rem;line-height:1;color:#d9cdb2;transition:transform .12s ease,color .12s ease;
+  }
+  .star-btn:hover{transform:scale(1.12)}
+  .star-btn.on{color:#f2b01e;text-shadow:0 3px 10px rgba(242,176,30,.4)}
+  .star-label{min-height:1.9rem;font-weight:600;color:#8a6d33;font-size:1.02rem}
+  .rate-msg{min-height:2.6rem;color:var(--muted-light);font-size:.95rem;margin:.15rem 0 .9rem}
+  .g-btn{
+    display:flex;align-items:center;justify-content:center;gap:.65rem;
+    background:#fff;color:#1f1f1f;border:1px solid #d8d2c2;border-radius:999px;
+    padding:.85rem 1.4rem;font-size:1.05rem;font-weight:600;text-decoration:none;
+    box-shadow:0 8px 20px rgba(23,20,16,.10);min-height:3.4rem;
+  }
+  .g-btn:hover{border-color:var(--gold)}
+  .g-btn svg{width:21px;height:21px;flex:none}
+  .g-note{font-size:.8rem;color:var(--muted-light);margin-top:.55rem}
+  .divider{display:flex;align-items:center;gap:.8rem;color:#b3a888;font-size:.85rem;margin:1.15rem 0 .9rem}
+  .divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line-light)}
+  .fb-toggle{
+    background:transparent;border:1px solid var(--gold);color:#7c5f27;
+    border-radius:999px;padding:.7rem 1.5rem;font-size:1rem;font-weight:600;min-height:3.1rem;width:100%;
+  }
+  .fb-toggle:hover{background:rgba(201,164,92,.12)}
+  .fb-form{display:none;text-align:start;margin-top:1rem}
+  .fb-form.open{display:block}
+  .fb-form label{display:block;font-size:.9rem;font-weight:600;margin:.8rem 0 .3rem}
+  .fb-form input,.fb-form textarea{
+    width:100%;border:1px solid #d8d2c2;border-radius:14px;background:#fff;
+    padding:.75rem 1rem;font-size:1rem;color:var(--ink);min-height:3rem;
+  }
+  .fb-form textarea{min-height:96px;resize:vertical}
+  .fb-form input:focus,.fb-form textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:transparent}
+  .fb-send{
+    width:100%;margin-top:1.1rem;border:none;border-radius:999px;min-height:3.3rem;
+    background:linear-gradient(135deg,var(--gold-2),var(--gold));color:#241b0c;
+    font-size:1.05rem;font-weight:700;
+  }
+  .fb-done{display:none;margin-top:1rem;background:#f3ecd9;border:1px solid var(--line-dark);
+    border-radius:16px;padding:1rem 1.1rem;font-size:.98rem}
+  .fb-done.show{display:block}
+  .fb-done b{color:#7c5f27}
+
+  .demo-points{display:grid;gap:1.15rem}
+  .point{display:flex;gap:1rem;align-items:flex-start}
+  .point .ic{
+    flex:none;width:48px;height:48px;border-radius:16px;display:grid;place-items:center;
+    background:#fff;border:1px solid var(--line-light);color:#8a6d33;
+    box-shadow:0 8px 18px rgba(23,20,16,.06);
+  }
+  .point .ic svg{width:23px;height:23px}
+  .point h3{margin:.15rem 0 .25rem;font-size:1.12rem}
+  .point p{margin:0;color:var(--muted-light);font-size:.99rem}
+  .honesty{
+    margin-top:.4rem;background:var(--ink);color:#e9dfc9;border-radius:var(--radius);
+    padding:1.25rem 1.4rem;font-size:1rem;line-height:1.85;
+  }
+  .honesty b{color:var(--gold-2)}
+
+  /* Steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+  .step{
+    background:var(--ink-2);border:1px solid rgba(246,240,227,.09);
+    border-radius:var(--radius);padding:1.7rem 1.5rem;position:relative;
+  }
+  .step .num{
+    font-family:"Marcellus",serif;font-size:2.6rem;color:var(--gold);
+    line-height:1;display:block;margin-bottom:.8rem;
+  }
+  .step h3{margin:0 0 .4rem;font-size:1.18rem}
+  .step p{margin:0;color:var(--muted-dark);font-size:.99rem}
+
+  /* Print stand */
+  .print-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+  .print-stand{
+    width:min(380px,90vw);margin-inline:auto;aspect-ratio:5/7.07;
+    background:linear-gradient(165deg,#fffefb,#f5eedd);color:var(--ink);
+    border-radius:18px;padding:2rem 1.7rem 1.6rem;text-align:center;
+    box-shadow:0 30px 60px rgba(0,0,0,.5),inset 0 0 0 1px rgba(201,164,92,.5);
+    display:flex;flex-direction:column;align-items:center;
+  }
+  .print-stand .stand-logo{width:70px;height:70px;font-size:1.8rem}
+  .print-stand .stand-shop{font-size:1.6rem}
+  .print-stand .stand-ask{font-size:1.5rem}
+  .print-stand .stand-qr{width:190px;height:190px}
+  .print-stand .stand-stars{font-size:1.7rem}
+  .specs{list-style:none;margin:0 0 1.8rem;padding:0;display:grid;gap:.85rem}
+  .specs li{display:flex;gap:.7rem;align-items:flex-start;color:#d8cdb4;font-size:1.02rem}
+  .specs svg{width:20px;height:20px;flex:none;margin-top:.35rem;color:var(--gold)}
+  .specs b{color:var(--cream)}
+  .print-note{color:var(--muted-dark);font-size:.92rem;margin-top:1rem}
+
+  /* Pricing */
+  .price-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:stretch}
+  .price-card{
+    background:var(--paper);border:1px solid var(--line-light);border-radius:26px;
+    padding:2.1rem 1.9rem;display:flex;flex-direction:column;
+    box-shadow:0 18px 40px rgba(23,20,16,.07);
+  }
+  .price-card.main{
+    background:linear-gradient(170deg,#262017,#171410);color:var(--cream);
+    border-color:var(--line-dark);box-shadow:0 26px 54px rgba(23,20,16,.28);
+  }
+  .price-tag{font-size:.95rem;font-weight:600;color:#8a6d33;margin-bottom:.4rem}
+  .main .price-tag{color:var(--gold-2)}
+  .price-num{font-size:3rem;font-weight:700;line-height:1.2}
+  .price-num small{font-size:1.05rem;font-weight:500;color:var(--muted-light)}
+  .main .price-num small{color:var(--muted-dark)}
+  .price-desc{margin:.5rem 0 1.4rem;color:var(--muted-light)}
+  .main .price-desc{color:#cbbfa3}
+  .feat{list-style:none;margin:0 0 1.8rem;padding:0;display:grid;gap:.75rem;font-size:1rem}
+  .feat li{display:flex;gap:.65rem;align-items:flex-start}
+  .feat svg{width:20px;height:20px;flex:none;margin-top:.32rem;color:#b08a3e}
+  .main .feat svg{color:var(--gold)}
+  .price-card .btn{margin-top:auto;width:100%}
+  .btn-dark{background:var(--ink);color:var(--cream)}
+  .btn-dark:hover{background:#2c261d}
+  .copy-msg{min-height:1.8rem;text-align:center;color:#7c5f27;font-weight:600;margin-top:.9rem;font-size:.95rem}
+
+  /* FAQ */
+  .faq{max-width:760px;margin-inline:auto;display:grid;gap:.9rem}
+  details{
+    background:var(--ink-2);border:1px solid rgba(246,240,227,.09);
+    border-radius:18px;padding:0 1.4rem;
+  }
+  summary{
+    cursor:pointer;font-weight:600;font-size:1.05rem;padding:1.1rem 0;
+    list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--gold);font-size:1.4rem;line-height:1;flex:none}
+  details[open] summary::after{content:"−"}
+  details p{margin:0 0 1.2rem;color:var(--muted-dark)}
+
+  footer{
+    border-top:1px solid rgba(246,240,227,.1);
+    padding:2rem 0 2.6rem;color:var(--muted-dark);font-size:.92rem;text-align:center;
+  }
+  footer .latin{display:block;margin-bottom:.4rem;color:#8d8069;font-size:.72rem}
+
+  .reveal{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+    .nfc-ripple.go{animation:none}
+  }
+
+  @media (max-width:880px){
+    .hero{padding:2.2rem 0 3.4rem}
+    .hero-grid,.demo-grid,.print-grid{grid-template-columns:1fr;gap:2.4rem}
+    .steps{grid-template-columns:1fr}
+    .price-grid{grid-template-columns:1fr}
+    section{padding:3.2rem 0}
+    .toast{inset-inline-start:0;top:-.4rem}
+    .stage{padding-top:2.6rem}
+  }
+
+  /* Print: only the stand design */
+  @media print{
+    body{background:#fff;padding:0}
+    body *{visibility:hidden}
+    #printStand,#printStand *{visibility:visible}
+    #printStand{
+      position:absolute;inset:0;margin:auto;
+      width:148mm;height:210mm;aspect-ratio:auto;
+      box-shadow:none;border:1px solid #ddd;border-radius:0;
+      -webkit-print-color-adjust:exact;print-color-adjust:exact;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== Hero ===== -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="badge"><span class="dot"></span> عينة تجريبية — ستاند كاونتر للمحلات</span>
+      <h1>عميلك يلمس أو يمسح…<br />وتقييمه يوصل <span class="gold">قوقل</span> بثوانٍ</h1>
+      <p class="lead">ستاند أنيق على الكاونتر بتقنية NFC ورمز QR. العميل يقرّب جواله أو يمسح الرمز، فتفتح صفحة تقييم بهوية محلك، ومنها ينشر تقييمه على قوقل مباشرة — بدون تطبيق وبدون بحث عن اسم المحل.</p>
+      <div class="chips">
+        <span class="chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8.5a5 5 0 0 1 0 7"/><path d="M9.5 6a9 9 0 0 1 0 12"/><path d="M13 3.5a13 13 0 0 1 0 17"/></svg>
+          لمس NFC
+        </span>
+        <span class="chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg>
+          مسح QR
+        </span>
+        <span class="chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>
+          تقييم بأقل من دقيقة
+        </span>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-gold" href="#demo">جرّب صفحة التقييم</a>
+        <a class="btn btn-ghost" href="#pricing">شوف الباقة والأسعار</a>
+      </div>
+      <p class="hero-price">باقة التأسيس كاملة <b>149 ريالاً</b> مرة واحدة — ستاند + ربط + صفحة ملاحظات</p>
+    </div>
+
+    <div class="stage">
+      <div class="toast" aria-hidden="true">
+        <span>
+          <span class="tstars">★★★★★</span>
+          <small>تقييم جديد على قوقل قبل دقيقة</small>
+        </span>
+      </div>
+      <div class="stand-card" aria-label="تصميم ستاند التقييم">
+        <div class="stand-logo">م</div>
+        <div class="stand-shop">قهوة مزاج</div>
+        <div class="stand-shop-en latin">MAZAJ COFFEE</div>
+        <div class="stand-stars" aria-hidden="true">★★★★★</div>
+        <div class="stand-ask">رأيك يهمنا…<br />قيّمنا على قوقل</div>
+        <div class="stand-qr"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAxgAAAMYAQMAAABys9MnAAAABlBMVEUXFBD///9+c8sjAAACpUlEQVR42u3dy2rDMBBA0aH//8/tLjiaR9yUQGGOF6HEqc9Cm4ssy/H9+SMYDAaDwWAwGAwGg8FgMBiMvxlRHY9Tj8/rL69fzlf4is8fDAaDwWAwGP/FeIqop/C6FFSZWLmvyivoKwaDwWAwGJv76vplLqhjkqrsq/Ks8WAwGAwGg6Gvunt/ubXyHJe+YjAYDAaDoa/mOroZUfqKwWAwGAwGI/dVuXrqSKa4sRbL+isGg8FgMBj6qjv1q8/u4saDwWAwGAzGwr66tZXDqy0ausN4MBgMBoPB2NlXRzVFunUY414N5dJ3fcVgMBgMBmNtX0W6x9c9JzjcEOzCzHgwGAwGg8FY2FddL+WsmvcgLTdzMB4MBoPBYDAW9tXj70hL1u9sy1CWVZi/YjAYDAaDsbivygVU0TxdWC53H6awjAeDwWAwGIyFfVWGVqQN2/Pa9bKywv6iDAaDwWAw9FX1JsHhVTjldfLf+orBYDAYDMbyvip7qdvzKv+4287deDAYDAaDwdjZV1HdDSwfD+yWsndtZjwYDAaDwWAs7KtyzVUZXVHdPZx3cjAeDAaDwWAwFvZVNG8VHHbHimrySl8xGAwGg8HQV93mDOVjg0dERXNb8Pil8WAwGAwGg7Gzr8pMKvdj76azumwzHgwGg8FgMHb2VbfR6MsN3qPZySHMXzEYDAaDwVjcVy9PdY8HDt1l/orBYDAYDMbyvhre3Ty/fDDGZwn1FYPBYDAYjM191UVU/rJb+n5cVl8xGAwGg8HQV0dKRTPBFdV9QPcHGQwGg8FgMO701fGz/O/R7C8a1rczGAwGg8FY31fDvb9unVW3sj3MXzEYDAaDwVjfV92pctur/F9DgBkPBoPBYDAYC/vqoweDwWAwGAwGg8FgMBgMBoPx7vED02QXgeIoqmsAAAAASUVORK5CYII=" alt="رمز QR لفتح صفحة التقييم" /></div>
+        <div class="stand-how">
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8.5a5 5 0 0 1 0 7"/><path d="M9.5 6a9 9 0 0 1 0 12"/><path d="M13 3.5a13 13 0 0 1 0 17"/></svg>
+            قرّب جوالك هنا
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg>
+            أو امسح الرمز
+          </span>
+        </div>
+      </div>
+      <div class="nfc-ripple" id="nfcRipple" aria-hidden="true"></div>
+      <button class="tap-btn" id="tapBtn" type="button">جرّب اللمس</button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== Demo rating page ===== -->
+<section class="on-cream" id="demo">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>جرّبها مثل ما يجرّبها عميلك</h2>
+      <p>هذه صفحة التقييم اللي تفتح عنده بعد اللمس أو المسح. اضغط النجوم بنفسك وشوف كيف تمشي التجربة من أولها لآخرها.</p>
+    </div>
+
+    <div class="demo-grid">
+      <div class="phone reveal">
+        <div class="phone-screen">
+          <div class="phone-notch"></div>
+          <div class="p-logo">م</div>
+          <div class="p-shop">قهوة مزاج</div>
+          <div class="p-shop-en latin">MAZAJ COFFEE</div>
+
+          <div class="p-q">كيف كانت تجربتك معنا اليوم؟</div>
+          <div class="p-sub">اختر عدد النجوم اللي تستاهله زيارتك</div>
+
+          <div class="stars" id="stars" role="radiogroup" aria-label="تقييم بالنجوم">
+            <button class="star-btn" type="button" data-v="1" aria-label="نجمة واحدة">★</button>
+            <button class="star-btn" type="button" data-v="2" aria-label="نجمتان">★</button>
+            <button class="star-btn" type="button" data-v="3" aria-label="ثلاث نجوم">★</button>
+            <button class="star-btn" type="button" data-v="4" aria-label="أربع نجوم">★</button>
+            <button class="star-btn" type="button" data-v="5" aria-label="خمس نجوم">★</button>
+          </div>
+          <div class="star-label" id="starLabel"></div>
+          <p class="rate-msg" id="rateMsg">تقييمك يساعدنا نطوّر خدمتنا، ويساعد غيرك يختار صح.</p>
+
+          <a class="g-btn" href="https://www.google.com/maps" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47a5.53 5.53 0 0 1-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09A11.99 11.99 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.27 14.29A7.2 7.2 0 0 1 4.89 12c0-.8.14-1.57.38-2.29V6.62H1.29a12 12 0 0 0 0 10.76l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42A11.98 11.98 0 0 0 12 0 11.99 11.99 0 0 0 1.29 6.62l3.98 3.09C6.22 6.86 8.87 4.75 12 4.75z"/></svg>
+            انشر تقييمك على قوقل
+          </a>
+          <div class="g-note">في النسخة النهائية يفتح هذا الزر صفحة تقييم محلك مباشرة</div>
+
+          <div class="divider">أو</div>
+
+          <button class="fb-toggle" id="fbToggle" type="button" aria-expanded="false">عندك ملاحظة؟ اكتبها لصاحب المحل مباشرة</button>
+
+          <form class="fb-form" id="fbForm">
+            <label for="fbName">الاسم (اختياري)</label>
+            <input id="fbName" type="text" placeholder="اسمك الكريم" autocomplete="name" />
+            <label for="fbPhone">رقم الجوال (اختياري)</label>
+            <input id="fbPhone" type="tel" placeholder="05xxxxxxxx" autocomplete="tel" inputmode="tel" />
+            <label for="fbText">ملاحظتك</label>
+            <textarea id="fbText" placeholder="اكتب ملاحظتك أو اقتراحك، وتوصل لصاحب المحل فقط…" required></textarea>
+            <button class="fb-send" type="submit">إرسال الملاحظة</button>
+          </form>
+          <div class="fb-done" id="fbDone" role="status">
+            <b>شكراً لك، وصلت ملاحظتك.</b><br />
+            صاحب المحل يقرأها بنفسه ويتواصل معك إن تركت رقمك. <span style="color:var(--muted-light)">(هذا إرسال تجريبي داخل العينة)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo-points reveal">
+        <div class="point">
+          <span class="ic">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8.5a5 5 0 0 1 0 7"/><path d="M9.5 6a9 9 0 0 1 0 12"/><path d="M13 3.5a13 13 0 0 1 0 17"/></svg>
+          </span>
+          <div>
+            <h3>لمسة واحدة أو مسح سريع</h3>
+            <p>العميل يقرّب جواله من الستاند أو يمسح الـQR بالكاميرا، فتفتح صفحة التقييم فوراً. لا تطبيق، لا تسجيل، لا بحث عن اسم المحل في قوقل.</p>
+          </div>
+        </div>
+        <div class="point">
+          <span class="ic">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.8-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.4l6.1-.8L12 3z"/></svg>
+          </span>
+          <div>
+            <h3>نجوم واضحة وزر قوقل ظاهر</h3>
+            <p>العميل يختار نجومه ثم يضغط زر النشر على قوقل، فينفتح له نموذج تقييم محلك جاهزاً. كل خطوة تختصرها عنه ترفع فرصة إنه يكمل للآخر.</p>
+          </div>
+        </div>
+        <div class="point">
+          <span class="ic">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg>
+          </span>
+          <div>
+            <h3>ملاحظات خاصة توصلك أنت فقط</h3>
+            <p>اللي عنده ملاحظة أو شكوى يقدر يكتبها لك مباشرة من نفس الصفحة، فتصلك قبل ما تتحول لتقييم علني، وتقدر تعالجها وتكسب العميل من جديد.</p>
+          </div>
+        </div>
+        <div class="honesty">
+          <b>بكل وضوح:</b> زر التقييم على قوقل ظاهر لكل عميل مهما كان تقييمه، ولا يُحجب عن أحد. الملاحظة الخاصة خيار إضافي بجانبه، مو بديل عنه — وهذا هو الصحيح والمسموح، وسمعة محلك تبنى عليه بثقة.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Steps ===== -->
+<section class="on-dark">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>ثلاث خطوات… وينتهي الموضوع</h2>
+      <p>من لحظة ما يحط العميل يده على الكاونتر إلى أن يظهر تقييمه على صفحتك في قوقل.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <span class="num">01</span>
+        <h3>يلمس أو يمسح</h3>
+        <p>الستاند واقف عند الكاشير أو على الطاولات. لمسة NFC أو مسح QR بالكاميرا، وتفتح صفحة التقييم بهوية محلك.</p>
+      </div>
+      <div class="step reveal">
+        <span class="num">02</span>
+        <h3>يختار نجومه</h3>
+        <p>صفحة عربية بسيطة: نجوم كبيرة واضحة، وزر نشر على قوقل، وخيار ملاحظة خاصة لصاحب المحل إن حب.</p>
+      </div>
+      <div class="step reveal">
+        <span class="num">03</span>
+        <h3>ينشر على قوقل</h3>
+        <p>يضغط الزر فينفتح نموذج تقييم محلك في قوقل جاهزاً، ينشره بضغطة، ويرتفع عدد تقييماتك ومتوسط نجومك.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Printable stand ===== -->
+<section class="on-dark" id="stand" style="padding-top:0">
+  <div class="wrap">
+    <div class="print-grid">
+      <div class="reveal">
+        <div class="print-stand" id="printStand">
+          <div class="stand-logo">م</div>
+          <div class="stand-shop">قهوة مزاج</div>
+          <div class="stand-shop-en latin">MAZAJ COFFEE</div>
+          <div class="stand-stars" aria-hidden="true">★★★★★</div>
+          <div class="stand-ask">رأيك يهمنا…<br />قيّمنا على قوقل</div>
+          <div class="stand-qr"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAxgAAAMYAQMAAABys9MnAAAABlBMVEUXFBD///9+c8sjAAACpUlEQVR42u3dy2rDMBBA0aH//8/tLjiaR9yUQGGOF6HEqc9Cm4ssy/H9+SMYDAaDwWAwGAwGg8FgMBiMvxlRHY9Tj8/rL69fzlf4is8fDAaDwWAwGP/FeIqop/C6FFSZWLmvyivoKwaDwWAwGJv76vplLqhjkqrsq/Ks8WAwGAwGg6Gvunt/ubXyHJe+YjAYDAaDoa/mOroZUfqKwWAwGAwGI/dVuXrqSKa4sRbL+isGg8FgMBj6qjv1q8/u4saDwWAwGAzGwr66tZXDqy0ausN4MBgMBoPB2NlXRzVFunUY414N5dJ3fcVgMBgMBmNtX0W6x9c9JzjcEOzCzHgwGAwGg8FY2FddL+WsmvcgLTdzMB4MBoPBYDAW9tXj70hL1u9sy1CWVZi/YjAYDAaDsbivygVU0TxdWC53H6awjAeDwWAwGIyFfVWGVqQN2/Pa9bKywv6iDAaDwWAw9FX1JsHhVTjldfLf+orBYDAYDMbyvip7qdvzKv+4287deDAYDAaDwdjZV1HdDSwfD+yWsndtZjwYDAaDwWAs7KtyzVUZXVHdPZx3cjAeDAaDwWAwFvZVNG8VHHbHimrySl8xGAwGg8HQV93mDOVjg0dERXNb8Pil8WAwGAwGg7Gzr8pMKvdj76azumwzHgwGg8FgMHb2VbfR6MsN3qPZySHMXzEYDAaDwVjcVy9PdY8HDt1l/orBYDAYDMbyvhre3Ty/fDDGZwn1FYPBYDAYjM191UVU/rJb+n5cVl8xGAwGg8HQV0dKRTPBFdV9QPcHGQwGg8FgMO701fGz/O/R7C8a1rczGAwGg8FY31fDvb9unVW3sj3MXzEYDAaDwVjfV92pctur/F9DgBkPBoPBYDAYC/vqoweDwWAwGAwGg8FgMBgMBoPx7vED02QXgeIoqmsAAAAASUVORK5CYII=" alt="رمز QR لفتح صفحة التقييم" /></div>
+          <div class="stand-how">
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8.5a5 5 0 0 1 0 7"/><path d="M9.5 6a9 9 0 0 1 0 12"/><path d="M13 3.5a13 13 0 0 1 0 17"/></svg>
+              قرّب جوالك هنا
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg>
+              أو امسح الرمز
+            </span>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="sec-head" style="margin-bottom:1.6rem">
+          <h2>تصميم الستاند جاهز للطباعة</h2>
+          <p>هذا شكل الستاند اللي يقف على كاونتر محلك، بهوية محلك وشعاره. حمّل التصميم كصورة عالية الدقة، أو اطبع الصفحة وسيُطبع الستاند وحده بمقاس A5.</p>
+        </div>
+        <ul class="specs">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            <span><b>مقاس A5</b> مناسب للكاونتر والطاولات، يلفت العين بدون ما يزحم المكان</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            <span><b>شريحة NFC داخلية</b> للمس، ورمز QR مطبوع للمسح — يشتغل مع كل الجوالات</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            <span><b>بهوية محلك:</b> الشعار والألوان والاسم كما هي في محلك، لا قالب جاهز مكرر</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            <span><b>مربوط بصفحة تقييمك</b> في قوقل مباشرة، وصفحة الملاحظات الخاصة بك</span>
+          </li>
+        </ul>
+        <div class="cta-row">
+          <button class="btn btn-gold" id="downloadBtn" type="button">حمّل تصميم الستاند PNG</button>
+        </div>
+        <p class="print-note">الرمز في هذه العينة تجريبي؛ في نسخة محلك يُربط الـNFC والـQR بصفحة تقييمك أنت.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Pricing ===== -->
+<section class="on-cream" id="pricing">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <h2>باقة واحدة واضحة، بدون مفاجآت</h2>
+      <p>تدفع مرة واحدة وتستلم نظامك جاهزاً على الكاونتر. والخدمة الشهرية اختيارية بالكامل، تشترك فيها متى ما حبيت وتوقفها متى ما حبيت.</p>
+    </div>
+
+    <div class="price-grid">
+      <div class="price-card main reveal">
+        <div class="price-tag">باقة التأسيس — مرة واحدة</div>
+        <div class="price-num">149 <small>ريالاً فقط</small></div>
+        <p class="price-desc">كل ما يحتاجه محلك ليبدأ يجمع تقييمات قوقل من أول يوم.</p>
+        <ul class="feat">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> ستاند كاونتر NFC/QR بتصميم هوية محلك</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> ربط الستاند بصفحة تقييم محلك في قوقل</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> صفحة تقييم عربية فاخرة بالنجوم وزر قوقل</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> نموذج ملاحظات خاص يصلك أنت فقط</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> تجهيز وتسليم جاهز للاستخدام مباشرة</li>
+        </ul>
+        <button class="btn btn-gold" id="orderBtn" type="button">اطلب باقة التأسيس — 149 ريالاً</button>
+      </div>
+
+      <div class="price-card reveal">
+        <div class="price-tag">خدمة شهرية — اختيارية</div>
+        <div class="price-num">99 <small>ريالاً / شهر</small></div>
+        <p class="price-desc">لمن يريد صفحته في قوقل حية ومتابعة أول بأول، بدون ما يشغل نفسه.</p>
+        <ul class="feat">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> رد احترافي على كل تقييم جديد في قوقل</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> متابعة الملاحظات الخاصة وتنبيهك بها</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> تقرير شهري بعدد التقييمات ومتوسط النجوم</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> بدون التزام — أوقفها متى ما حبيت</li>
+        </ul>
+        <button class="btn btn-dark" id="orderBtn2" type="button">أضف الخدمة الشهرية — 99 ريالاً</button>
+      </div>
+    </div>
+    <p class="copy-msg" id="copyMsg" role="status"></p>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="on-dark">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <h2>أسئلة تتكرر من أصحاب المحلات</h2>
+    </div>
+    <div class="faq reveal">
+      <details>
+        <summary>هل يحتاج العميل تطبيقاً أو حساباً؟</summary>
+        <p>لا. اللمس أو المسح يفتح صفحة التقييم في متصفح الجوال مباشرة، وزر قوقل يفتح نموذج التقييم الجاهز. العميل يحتاج حساب قوقل فقط لنشر التقييم، وهو موجود عند أغلب الناس.</p>
+      </details>
+      <details>
+        <summary>وش يصير إذا العميل قيّم بنجمة واحدة؟</summary>
+        <p>زر النشر على قوقل يبقى ظاهراً له مثل غيره تماماً، فلا حجب لأي تقييم. وبجانبه خيار الملاحظة الخاصة، وكثير من العملاء يفضّلون يكتبون لك مباشرة إذا حسّوا أنك بتسمعهم، فتعالج المشكلة وتكسبهم.</p>
+      </details>
+      <details>
+        <summary>هل يشتغل اللمس مع كل الجوالات؟</summary>
+        <p>أغلب الجوالات الحديثة تدعم NFC وتفتح الصفحة بمجرد التقريب. ومن لا يدعم جهازه اللمس، يمسح رمز QR بالكاميرا ويصل لنفس الصفحة.</p>
+      </details>
+      <details>
+        <summary>كم ياخذ التجهيز من الطلب إلى الكاونتر؟</summary>
+        <p>نجهّز التصميم بهوية محلك ونربطه بصفحة تقييمك، ويصلك الستاند جاهزاً للاستخدام. كل ما نحتاجه منك: اسم المحل وشعاره ورابط صفحتك في قوقل.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="latin">MAZAJ COFFEE</span>
+    «قهوة مزاج» اسم تجريبي لهذه العينة — نسخة محلك تُصمم بشعارك وألوانك وترتبط بصفحة تقييمك في قوقل.
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* --- NFC tap simulation --- */
+  var tapBtn = document.getElementById('tapBtn');
+  var ripple = document.getElementById('nfcRipple');
+  tapBtn.addEventListener('click', function(){
+    ripple.classList.remove('go');
+    void ripple.offsetWidth;
+    ripple.classList.add('go');
+    tapBtn.textContent = 'افتحت صفحة التقييم…';
+    setTimeout(function(){
+      document.getElementById('demo').scrollIntoView({behavior:'smooth'});
+      tapBtn.textContent = 'جرّب اللمس';
+    }, 650);
+  });
+
+  /* --- Stars --- */
+  var labels = {1:'ضعيف',2:'مقبول',3:'جيد',4:'جيد جداً',5:'ممتاز'};
+  var msgs = {
+    1:'نأسف إن تجربتك ما كانت على قد توقعك. تقدر تنشر تقييمك على قوقل، أو تكتب ملاحظتك لصاحب المحل مباشرة تحت.',
+    2:'شكراً لصراحتك. انشر تقييمك على قوقل، أو علّمنا بالملاحظة الخاصة وش اللي نقدر نحسّنه.',
+    3:'شكراً لك. تقييمك على قوقل يساعدنا نعرف وين نقف ونطوّر أكثر.',
+    4:'سعيدين إن تجربتك كانت حلوة. انشر تقييمك على قوقل وخلّ غيرك يعرف.',
+    5:'هذا يسعدنا كثير! انشر تقييمك على قوقل وشارك تجربتك مع غيرك.'
+  };
+  var starBtns = Array.prototype.slice.call(document.querySelectorAll('.star-btn'));
+  var starLabel = document.getElementById('starLabel');
+  var rateMsg = document.getElementById('rateMsg');
+  var chosen = 0;
+
+  function paint(n){
+    starBtns.forEach(function(b){
+      b.classList.toggle('on', Number(b.dataset.v) <= n);
+    });
+  }
+  starBtns.forEach(function(b){
+    b.addEventListener('mouseenter', function(){ paint(Number(b.dataset.v)); });
+    b.addEventListener('mouseleave', function(){ paint(chosen); });
+    b.addEventListener('click', function(){
+      chosen = Number(b.dataset.v);
+      paint(chosen);
+      starLabel.textContent = labels[chosen] + ' — ' + chosen + ' من 5';
+      rateMsg.textContent = msgs[chosen];
+    });
+  });
+
+  /* --- Private feedback --- */
+  var fbToggle = document.getElementById('fbToggle');
+  var fbForm = document.getElementById('fbForm');
+  var fbDone = document.getElementById('fbDone');
+  fbToggle.addEventListener('click', function(){
+    var open = fbForm.classList.toggle('open');
+    fbToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if(open){ document.getElementById('fbText').focus(); }
+  });
+  fbForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    fbForm.classList.remove('open');
+    fbToggle.style.display = 'none';
+    fbDone.classList.add('show');
+  });
+
+  /* --- Copy order message --- */
+  var copyMsg = document.getElementById('copyMsg');
+  function copyOrder(text){
+    function done(){ copyMsg.textContent = 'اننسخت رسالة الطلب — الصقها في واتساب وأرسلها.'; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); }
+      catch(e){ copyMsg.textContent = text; }
+      document.body.removeChild(ta);
+    }
+  }
+  document.getElementById('orderBtn').addEventListener('click', function(){
+    copyOrder('السلام عليكم، أبغى أطلب باقة تأسيس ستاند تقييم قوقل NFC/QR بـ149 ريالاً لمحلي. وش الخطوات؟');
+  });
+  document.getElementById('orderBtn2').addEventListener('click', function(){
+    copyOrder('السلام عليكم، أبغى باقة تأسيس ستاند تقييم قوقل بـ149 ريالاً، مع الخدمة الشهرية للرد على التقييمات بـ99 ريالاً. وش الخطوات؟');
+  });
+
+  /* --- Download stand design as PNG (A5 ratio, high res) --- */
+  document.getElementById('downloadBtn').addEventListener('click', function(){
+    var W = 1240, H = 1754;
+    var canvas = document.createElement('canvas');
+    canvas.width = W; canvas.height = H;
+    var ctx = canvas.getContext('2d');
+
+    function roundRect(x,y,w,h,r){
+      ctx.beginPath();
+      ctx.moveTo(x+r,y);
+      ctx.arcTo(x+w,y,x+w,y+h,r);
+      ctx.arcTo(x+w,y+h,x,y+h,r);
+      ctx.arcTo(x,y+h,x,y,r);
+      ctx.arcTo(x,y,x+w,y,r);
+      ctx.closePath();
+    }
+
+    function draw(qrImg){
+      var grad = ctx.createLinearGradient(0,0,W,H);
+      grad.addColorStop(0,'#fffefb');
+      grad.addColorStop(1,'#f3ecdc');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0,0,W,H);
+
+      ctx.strokeStyle = 'rgba(201,164,92,.65)';
+      ctx.lineWidth = 4;
+      roundRect(36,36,W-72,H-72,44);
+      ctx.stroke();
+
+      ctx.textAlign = 'center';
+      ctx.direction = 'rtl';
+
+      /* logo circle */
+      ctx.beginPath();
+      ctx.arc(W/2, 215, 92, 0, Math.PI*2);
+      ctx.fillStyle = '#fbf6ea'; ctx.fill();
+      ctx.strokeStyle = '#c9a45c'; ctx.lineWidth = 4; ctx.stroke();
+      ctx.fillStyle = '#8a6d33';
+      ctx.font = '700 96px "IBM Plex Sans Arabic", sans-serif';
+      ctx.fillText('م', W/2, 252);
+
+      ctx.fillStyle = '#171410';
+      ctx.font = '700 92px "IBM Plex Sans Arabic", sans-serif';
+      ctx.fillText('قهوة مزاج', W/2, 440);
+
+      ctx.direction = 'ltr';
+      ctx.fillStyle = '#6f6450';
+      ctx.font = '44px Marcellus, serif';
+      ctx.fillText('M A Z A J   C O F F E E', W/2, 512);
+      ctx.direction = 'rtl';
+
+      ctx.fillStyle = '#e8a90c';
+      ctx.font = '84px sans-serif';
+      ctx.fillText('★ ★ ★ ★ ★', W/2, 645);
+
+      ctx.fillStyle = '#171410';
+      ctx.font = '700 88px "IBM Plex Sans Arabic", sans-serif';
+      ctx.fillText('رأيك يهمنا…', W/2, 790);
+      ctx.fillText('قيّمنا على قوقل', W/2, 905);
+
+      /* QR box */
+      var qs = 470, qx = (W-qs)/2, qy = 985;
+      ctx.fillStyle = '#ffffff';
+      roundRect(qx-26,qy-26,qs+52,qs+52,36);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(23,20,16,.14)'; ctx.lineWidth = 3; ctx.stroke();
+      if(qrImg){ ctx.drawImage(qrImg, qx, qy, qs, qs); }
+
+      ctx.fillStyle = '#4c4333';
+      ctx.font = '600 52px "IBM Plex Sans Arabic", sans-serif';
+      ctx.fillText('قرّب جوالك هنا  •  أو امسح الرمز', W/2, 1625);
+
+      var a = document.createElement('a');
+      a.download = 'google-review-stand.png';
+      a.href = canvas.toDataURL('image/png');
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    var img = new Image();
+    img.onload = function(){
+      if(document.fonts && document.fonts.ready){
+        document.fonts.ready.then(function(){ draw(img); });
+      } else { draw(img); }
+    };
+    img.onerror = function(){ draw(null); };
+    img.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAxgAAAMYAQMAAABys9MnAAAABlBMVEUXFBD///9+c8sjAAACpUlEQVR42u3dy2rDMBBA0aH//8/tLjiaR9yUQGGOF6HEqc9Cm4ssy/H9+SMYDAaDwWAwGAwGg8FgMBiMvxlRHY9Tj8/rL69fzlf4is8fDAaDwWAwGP/FeIqop/C6FFSZWLmvyivoKwaDwWAwGJv76vplLqhjkqrsq/Ks8WAwGAwGg6Gvunt/ubXyHJe+YjAYDAaDoa/mOroZUfqKwWAwGAwGI/dVuXrqSKa4sRbL+isGg8FgMBj6qjv1q8/u4saDwWAwGAzGwr66tZXDqy0ausN4MBgMBoPB2NlXRzVFunUY414N5dJ3fcVgMBgMBmNtX0W6x9c9JzjcEOzCzHgwGAwGg8FY2FddL+WsmvcgLTdzMB4MBoPBYDAW9tXj70hL1u9sy1CWVZi/YjAYDAaDsbivygVU0TxdWC53H6awjAeDwWAwGIyFfVWGVqQN2/Pa9bKywv6iDAaDwWAw9FX1JsHhVTjldfLf+orBYDAYDMbyvip7qdvzKv+4287deDAYDAaDwdjZV1HdDSwfD+yWsndtZjwYDAaDwWAs7KtyzVUZXVHdPZx3cjAeDAaDwWAwFvZVNG8VHHbHimrySl8xGAwGg8HQV93mDOVjg0dERXNb8Pil8WAwGAwGg7Gzr8pMKvdj76azumwzHgwGg8FgMHb2VbfR6MsN3qPZySHMXzEYDAaDwVjcVy9PdY8HDt1l/orBYDAYDMbyvhre3Ty/fDDGZwn1FYPBYDAYjM191UVU/rJb+n5cVl8xGAwGg8HQV0dKRTPBFdV9QPcHGQwGg8FgMO701fGz/O/R7C8a1rczGAwGg8FY31fDvb9unVW3sj3MXzEYDAaDwVjfV92pctur/F9DgBkPBoPBYDAYC/vqoweDwWAwGAwGg8FgMBgMBoPx7vED02QXgeIoqmsAAAAASUVORK5CYII=';
+  });
+
+  /* --- Reveal on scroll --- */
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, {threshold:.12});
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
