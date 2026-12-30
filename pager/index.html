@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>البيجر الرقمي | جرّبه بجوالك</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#171310;color:#f5efe6;min-height:100vh}
+.wrap{max-width:520px;margin:0 auto;padding:28px 20px 48px}
+.brand{text-align:center;margin:18px 0 8px}.brand .cup{font-size:44px}.brand h1{margin:6px 0 4px;font-size:28px}.brand p{margin:0;color:#cbbfa9}
+.card{background:#241d17;border:1px solid #3a2f24;border-radius:20px;padding:24px;margin-top:22px;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.num{font-size:84px;font-weight:800;line-height:1;color:#e8b34b;margin:10px 0}
+.status{font-size:19px;margin:8px 0 4px}.hint{color:#cbbfa9;font-size:15px;line-height:1.7}
+button{width:100%;border:0;border-radius:14px;padding:16px;font-size:18px;font-weight:700;cursor:pointer;margin-top:14px}
+.primary{background:#e8b34b;color:#241a08}.ghost{background:transparent;color:#e8b34b;border:1px solid #e8b34b}
+.ready{background:#1e3a24;border-color:#2f6b3e}.ready .status{color:#8fe3a8}
+.pulse{animation:pulse .5s ease-in-out 6}@keyframes pulse{50%{transform:scale(1.04)}}
+.tabs{display:flex;gap:10px;margin-top:22px}.tabs button{margin:0;padding:12px;font-size:16px}
+.tabs .on{background:#e8b34b;color:#241a08}.tabs .off{background:#241d17;color:#cbbfa9;border:1px solid #3a2f24}
+.foot{text-align:center;color:#8d7f6a;font-size:13px;margin-top:26px;line-height:1.8}
+.queue{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.queue span{background:#171310;border:1px solid #3a2f24;border-radius:12px;padding:10px 16px;font-size:20px;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><div class="cup">☕</div><h1>البيجر الرقمي</h1><p>طلبك يجهز… وجوالك ينبّهك</p></div>
+  <div class="tabs">
+    <button id="tabCustomer" class="on" onclick="show('customer')">شاشة الزبون</button>
+    <button id="tabCashier" class="off" onclick="show('cashier')">شاشة الكاشير</button>
+  </div>
+
+  <section id="customer" class="card">
+    <div class="hint">رقم طلبك</div>
+    <div class="num" id="myNum">—</div>
+    <div class="status" id="myStatus">اضغط الزر وخلك مرتاح، بننبّهك إذا جهز طلبك</div>
+    <button class="primary" id="takeBtn" onclick="takeNumber()">خذ رقم طلب</button>
+    <p class="hint">جرّب: خذ رقمك هنا، ثم افتح «شاشة الكاشير» واضغط «جاهز» على رقمك، وارجع هنا بتلقى التنبيه يرن ويهتز.</p>
+  </section>
+
+  <section id="cashier" class="card" hidden>
+    <div class="status">طلبات تنتظر</div>
+    <div class="queue" id="queue"><span>لا طلبات بعد</span></div>
+    <button class="primary" onclick="readyNext()">جاهز ✓ نادِ الرقم التالي</button>
+    <button class="ghost" onclick="resetDemo()">تصفير التجربة</button>
+    <p class="hint">عند الضغط يرن جوال الزبون صاحب الرقم ويهتز، بدون جهاز بيجر ولا مناداة بالأسماء.</p>
+  </section>
+
+  <p class="foot">بيجر رقمي للكافيهات: الزبون يمسح QR من الكاونتر،<br>ويصله تنبيه بجواله إذا جهز طلبه.</p>
+</div>
+<script>
+var KEY='pager-demo-state';
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{next:101,waiting:[],ready:null,mine:null}}catch(e){return{next:101,waiting:[],ready:null,mine:null}}}
+function save(s){localStorage.setItem(KEY,JSON.stringify(s));render(s)}
+function show(which){
+  document.getElementById('customer').hidden=which!=='customer';
+  document.getElementById('cashier').hidden=which!=='cashier';
+  document.getElementById('tabCustomer').className=which==='customer'?'on':'off';
+  document.getElementById('tabCashier').className=which==='cashier'?'on':'off';
+  render(load());
+}
+function takeNumber(){var s=load();s.mine=s.next++;s.waiting.push(s.mine);s.ready=null;save(s)}
+function readyNext(){var s=load();if(!s.waiting.length)return;s.ready=s.waiting.shift();save(s);notify(s)}
+function resetDemo(){localStorage.removeItem(KEY);render(load())}
+function notify(s){
+  if(s.ready!==null&&s.ready===s.mine){
+    if(navigator.vibrate)navigator.vibrate([300,120,300,120,500]);
+    try{var ctx=new (window.AudioContext||window.webkitAudioContext)();[880,1174,1568].forEach(function(f,i){var o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;o.connect(g);g.connect(ctx.destination);g.gain.setValueAtTime(.18,ctx.currentTime+i*.22);o.start(ctx.currentTime+i*.22);o.stop(ctx.currentTime+i*.22+.2)})}catch(e){}
+  }
+}
+function render(s){
+  var card=document.getElementById('customer');
+  document.getElementById('myNum').textContent=s.mine===null?'—':s.mine;
+  var st=document.getElementById('myStatus');
+  if(s.mine!==null&&s.ready===s.mine){st.textContent='🔔 طلبك جاهز! تفضل استلمه من الكاونتر';card.classList.add('ready','pulse')}
+  else if(s.mine!==null){st.textContent='طلبك قيد التحضير… بننبّهك إذا جهز';card.classList.remove('ready','pulse')}
+  else{st.textContent='اضغط الزر وخلك مرتاح، بننبّهك إذا جهز طلبك';card.classList.remove('ready','pulse')}
+  document.getElementById('takeBtn').textContent=s.mine===null?'خذ رقم طلب':'خذ رقم جديد';
+  var q=document.getElementById('queue');
+  q.innerHTML=s.waiting.length?s.waiting.map(function(n){return '<span>'+n+'</span>'}).join(''):'<span>لا طلبات بعد</span>';
+}
+window.addEventListener('storage',function(e){if(e.key===KEY){var s=load();render(s);notify(s)}});
+if(new URLSearchParams(location.search).get('role')==='cashier')show('cashier');else render(load());
+</script>
+</body>
+</html>
